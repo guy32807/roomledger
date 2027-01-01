@@ -1,0 +1,8 @@
+/* Two screens share the width of one, so they use less space around things. */
+.bar nav { padding: 0 14px; gap: 2px 14px; }
+main { padding: 16px 14px 30px; gap: 14px; }
+.board { padding: 8px 10px 12px; }
+.grid { min-width: 0; }
+.grid .head { padding: 6px 4px; }
+.grid .head .small { display: block; font-weight: 400; }
+.grid .hour { font-size: 11px; }

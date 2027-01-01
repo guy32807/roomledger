@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4f0f0, #120d0e);
+  --surface: light-dark(#ffffff, #1d1718);
+  --ink: light-dark(#241a1c, #f1eaeb);
+  --ink-2: light-dark(#6a5b5e, #ab9da0);
+  --line: light-dark(#ddd2d4, #3a2e31);
+  --accent: #9f1f3f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+p, h1 { margin: 0; }
+a { color: inherit; }
+#root { max-width: 1680px; margin: auto; padding: 0 20px 28px; display: grid; gap: 18px; }
+.about { margin: 0 -20px; padding: 7px 20px; font-size: 13px; text-align: center; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+header { display: flex; gap: 14px; align-items: center; }
+header p { color: var(--ink-2); }
+h1 { font-size: 26px; line-height: 1.2; }
+.tries { display: grid; grid-template-columns: repeat(3, 1fr) 1.3fr; gap: 12px 28px; font-size: 14px; }
+.tries b { display: block; }
+.tries [role="status"] { margin-top: 6px; color: var(--ink-2); min-height: 3em; }
+select, button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.tries button { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button:disabled, select:disabled { opacity: 0.55; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.screens { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.screen { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.screen label { display: flex; align-items: center; gap: 10px; padding: 8px 14px; font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.screen select { flex: 1; min-width: 0; }
+iframe { visibility: hidden; }
+iframe, .wait { display: block; width: 100%; height: 800px; border: 0; }
+.wait { display: grid; place-content: center; padding: 20px; text-align: center; color: var(--ink-2); }
+footer { font-size: 13px; color: var(--ink-2); max-width: 90ch; }
+@media (max-width: 860px) {
+  #root { padding: 0 12px 24px; }
+  .about { margin: 0 -12px; }
+  .tries, .screens { grid-template-columns: 1fr; }
+  iframe, .wait { height: 620px; }
+}

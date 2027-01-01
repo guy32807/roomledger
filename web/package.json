@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start -p 3500",
     "test": "vitest run lib",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "build:demo": "vite build demo --config demo/vite.config.ts && node demo/files.mjs --into-dist",
+    "test:demo": "node --test demo/demo.test.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -15,11 +17,16 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@noble/hashes": "^2.5.1",
     "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
     "babel-plugin-react-compiler": "1.0.0",
+    "pyodide": "^314.0.8",
     "typescript": "^5",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }

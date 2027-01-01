@@ -10,3 +10,6 @@ __pycache__/
 next-env.d.ts
 .env*
 .DS_Store
+.demo/
+.vercel/
+dist/
